@@ -38,7 +38,7 @@ class ModuleProbe:
         if self.last_event_hours_ago is None:
             status = 'no_history'
             note = 'Não há histórico sintético de eventos para este módulo.'
-        elif self.last_event_hours_ago > 72 and self.state == 'online' and self.cameras_running == self.cameras_expected:
+        elif self.last_event_hours_ago > 72 and not self.issues():
             status = 'quiet_but_healthy'
             note = 'Sem evento recente, mas worker, câmeras e canal de alerta estão saudáveis.'
         elif self.last_event_hours_ago > 72:
