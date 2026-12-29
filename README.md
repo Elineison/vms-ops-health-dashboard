@@ -1,5 +1,45 @@
 # VMS Operations Health Dashboard
 
+## English — technical overview
+
+A Python/FastAPI demonstration of **operational observability for video management systems**. It aggregates synthetic health probes for video workers and analytics modules and exposes an operational snapshot suitable for a monitoring integration.
+
+### What this demonstrates
+
+- A structured probe model for worker state, expected/running cameras, frame age, inference latency, restarts and alert-channel status.
+- Issue classification and aggregate HEALTHY/DEGRADED/CRITICAL states.
+- Alert-silence classification to illustrate the difference between a quiet module and one needing investigation.
+- Prometheus-style metrics via a plain-text endpoint.
+
+```mermaid
+flowchart LR
+    A[Synthetic module probes] --> B[Issue classification]
+    B --> C[FastAPI operational snapshot]
+    A --> D[Alert-silence analysis]
+    A --> E[Prometheus-style metrics]
+    C --> F[Monitoring consumer]
+    D --> F
+    E --> F
+```
+
+**Scope and limitations:** all probe values are synthetic and the service does not collect live telemetry from servers. No performance claims or production SLA are implied. The current alert-silence classifier is illustrative; real monitoring would need stronger validation of alert-channel health, freshness and historical baselines.
+
+### Try the demo
+
+Use the installation commands below and open [local API documentation](http://127.0.0.1:8014/docs) or query:
+
+```bash
+curl http://127.0.0.1:8014/api/operations/snapshot
+curl http://127.0.0.1:8014/api/alerts/silence-check
+curl http://127.0.0.1:8014/metrics
+```
+
+Related: [AVM video analytics MVP](https://github.com/Elineison/portfolio-vms-analytics-demo) · [Elevator analytics](https://github.com/Elineison/elevator-dwell-analytics) · [Engineering portfolio](https://elineison.github.io/)
+
+---
+
+## Português — documentação técnica
+
 Módulo FastAPI que representa a camada de saúde operacional para servidores VMS, workers de stream e módulos de detecção.
 
 ## O Que Significa VMS Aqui
